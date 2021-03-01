@@ -11,4 +11,11 @@ sudo fdisk -l to locate the SD card when instered in your machine, will be somet
 
 need to install bsdtar
 
-Instructions to update eeprom didn't make sense/work - easyest to drop rasbian on an sd card and do it on there
+Instructions to update eeprom didn't work, possibly due to a bsdtar package issue. To update the eeprom to the latest version I booted the pi from a standard raspbian distrobution and ssh'd into it. From there I ran:
+
+sudo apt update
+sudo apt upgrade
+sudo rpi-eeprom-update -a
+sudo reboot
+
+Now move onto the downloading the image step at: https://www.talos.dev/docs/v0.8/single-board-computers/rpi_4/
