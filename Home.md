@@ -77,3 +77,17 @@ net.bridge.bridge-nf-call-iptables = 1
 EOF
 
 systemctl reboot
+
+apt update && apt install -y apt-transport-https curl *nothing should be installed here
+
+curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+
+cat <<EOF | tee /etc/apt/sources.list.d/kubernetes.list
+deb https://apt.kubernetes.io/ kubernetes-xenial main
+EOF
+
+apt update
+
+apt install kubelet kubeadm kubectl
+
+apt-mark hold kubelet kubeadm kubectl
