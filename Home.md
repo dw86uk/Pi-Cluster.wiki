@@ -4,18 +4,35 @@ Documenting my experience setting up a kubernetes cluster on a set of RaspberryP
 
 Setting up the Pis
 
-Follow the instructions on this page to get Talos setup on your Pi: https://www.talos.dev/docs/v0.8/single-board-computers/rpi_4/
-I'm doing this on a Fedora laptop, don't forget to run the commands under sudo where required
+I'm using Debian as the OS for this, install the OS, set a root password and create a user account. Make sure they're all accessible via ssh.
 
-sudo fdisk -l to locate the SD card when instered in your machine, will be something like /dev/sdX
+As root:
+apt update
+apt upgrade
 
-need to install bsdtar
+**Then install docker.io**
 
-Instructions to update eeprom didn't work, possibly due to a bsdtar package issue. To update the eeprom to the latest version I booted the pi from a standard raspbian distrobution and ssh'd into it. From there I ran:
+Update the apt package index and install packages to allow apt to use a repository over HTTPS:
+apt install apt-transport-https
+apt install ca-certificates
+apt install curl
+apt install gnupg
+apt instal lsb-release
 
-sudo apt update
-sudo apt upgrade
-sudo rpi-eeprom-update -a
-sudo reboot
+Add Docker’s official GPG key:
+curl -fsSL https://download.docker.com/linux/debian/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 
-Now move onto the downloading the image step at: https://www.talos.dev/docs/v0.8/single-board-computers/rpi_4/
+Use the following command to set up the stable repository:
+echo "deb [arch=arm64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+Update the apt package index:
+apt update
+
+Install docker:
+apt install docker-ce
+apt install docker-ce-cli
+apt install containerd.io
+
+Confirm docker is installed correctly:
+docker run hello-world
+
